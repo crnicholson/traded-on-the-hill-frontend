@@ -24,12 +24,9 @@ export default function StatusBadge() {
       ? "bg-zinc-400"
       : "bg-zinc-600";
 
-  const label =
-    status.cacheStatus === "complete"
-      ? `${status.totalTrades.toLocaleString()} trades`
-      : status.cacheStatus === "in_progress"
-      ? status.fetchProgress || "fetching..."
-      : "no cache";
+  const label = status.totalTrades
+    ? `${status.totalTrades.toLocaleString()} trades${status.cacheStatus === "in_progress" ? " · updating" : ""}`
+    : status.cacheStatus === "in_progress" ? "fetching..." : "no cache";
 
   return (
     <div className="flex items-center gap-2">

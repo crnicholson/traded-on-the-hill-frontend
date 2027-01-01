@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import type { QueryParams } from "@/lib/types";
 
 interface FilterBarProps {
@@ -15,6 +16,9 @@ const selectCls =
   "bg-zinc-900 border border-zinc-800 text-zinc-200 text-xs rounded px-2.5 py-1.5 w-full focus:outline-none focus:border-zinc-600";
 
 export default function FilterBar({ params, onChange, showPageSize = true }: FilterBarProps) {
+  const [open, setOpen] = useState(false);
+  const active = (["person", "ticker", "state", "party", "category", "from", "to"] as const).filter((key) => params[key]).length;
+
   function set(key: keyof QueryParams, value: string) {
     onChange({ ...params, [key]: value, offset: "0" });
   }
@@ -24,8 +28,19 @@ export default function FilterBar({ params, onChange, showPageSize = true }: Fil
   }
 
   return (
-    <div className="border-b border-zinc-800 px-6 py-3 flex flex-wrap items-end gap-3">
-      <div className="flex flex-col gap-1 min-w-[120px]">
+    <div className="border-b border-zinc-800">
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        aria-controls="filters"
+        className="sm:hidden w-full px-4 py-2.5 flex justify-between text-xs text-zinc-300 cursor-pointer"
+      >
+        <span>Filters{active > 0 && ` (${active})`}</span>
+        <span aria-hidden="true">{open ? "▴" : "▾"}</span>
+      </button>
+      <div id="filters" className={`${open ? "grid" : "hidden"} grid-cols-2 px-4 pb-3 sm:flex sm:flex-wrap sm:px-6 sm:py-3 items-end gap-3`}>
+      <div className="flex flex-col gap-1 min-w-0 sm:min-w-[120px]">
         <label htmlFor="filter-person" className="text-zinc-400 text-xs">Person</label>
         <input
           id="filter-person"
@@ -36,7 +51,7 @@ export default function FilterBar({ params, onChange, showPageSize = true }: Fil
         />
       </div>
 
-      <div className="flex flex-col gap-1 min-w-[100px]">
+      <div className="flex flex-col gap-1 min-w-0 sm:min-w-[100px]">
         <label htmlFor="filter-ticker" className="text-zinc-400 text-xs">Ticker</label>
         <input
           id="filter-ticker"
@@ -47,7 +62,7 @@ export default function FilterBar({ params, onChange, showPageSize = true }: Fil
         />
       </div>
 
-      <div className="flex flex-col gap-1 min-w-[80px]">
+      <div className="flex flex-col gap-1 min-w-0 sm:min-w-[80px]">
         <label htmlFor="filter-state" className="text-zinc-400 text-xs">State</label>
         <input
           id="filter-state"
@@ -59,7 +74,7 @@ export default function FilterBar({ params, onChange, showPageSize = true }: Fil
         />
       </div>
 
-      <div className="flex flex-col gap-1 min-w-[120px]">
+      <div className="flex flex-col gap-1 min-w-0 sm:min-w-[120px]">
         <label htmlFor="filter-party" className="text-zinc-400 text-xs">Party</label>
         <select
           id="filter-party"
@@ -74,7 +89,7 @@ export default function FilterBar({ params, onChange, showPageSize = true }: Fil
         </select>
       </div>
 
-      <div className="flex flex-col gap-1 min-w-[120px]">
+      <div className="flex flex-col gap-1 min-w-0 sm:min-w-[120px]">
         <label htmlFor="filter-category" className="text-zinc-400 text-xs">Category</label>
         <select
           id="filter-category"
@@ -95,7 +110,7 @@ export default function FilterBar({ params, onChange, showPageSize = true }: Fil
         </select>
       </div>
 
-      <div className="flex flex-col gap-1 min-w-[110px]">
+      <div className="flex flex-col gap-1 min-w-0 sm:min-w-[110px]">
         <label htmlFor="filter-from" className="text-zinc-400 text-xs">From</label>
         <input
           id="filter-from"
@@ -106,7 +121,7 @@ export default function FilterBar({ params, onChange, showPageSize = true }: Fil
         />
       </div>
 
-      <div className="flex flex-col gap-1 min-w-[110px]">
+      <div className="flex flex-col gap-1 min-w-0 sm:min-w-[110px]">
         <label htmlFor="filter-to" className="text-zinc-400 text-xs">To</label>
         <input
           id="filter-to"
@@ -117,7 +132,7 @@ export default function FilterBar({ params, onChange, showPageSize = true }: Fil
         />
       </div>
 
-      {showPageSize && <div className="flex flex-col gap-1 min-w-[80px]">
+      {showPageSize && <div className="flex flex-col gap-1 min-w-0 sm:min-w-[80px]">
         <label htmlFor="filter-limit" className="text-zinc-400 text-xs">Limit</label>
         <select
           id="filter-limit"
@@ -138,6 +153,7 @@ export default function FilterBar({ params, onChange, showPageSize = true }: Fil
       >
         Reset
       </button>
+      </div>
     </div>
   );
 }

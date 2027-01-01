@@ -95,4 +95,7 @@ export interface QueryParams {
   limit?: string;
   offset?: string;
   recent?: string;
+  compact?: string;
+  gz?: string;
+  docId?: string;
 }

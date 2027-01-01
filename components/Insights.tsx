@@ -84,7 +84,7 @@ export default function Insights({ params, onExplore, onReset }: Props) {
     const timeout = setTimeout(() => controller.abort(), 30000);
     async function load() {
       try {
-        const query: QueryParams = JSON.parse(queryKey);
+        const query: QueryParams = { ...JSON.parse(queryKey), compact: "1" };
         const first = await fetchTrades(query, controller.signal);
         if (!active) return;
         const trades = [...first.trades];

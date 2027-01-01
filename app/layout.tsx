@@ -13,9 +13,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const title = "Capitol Trades";
+const description = "Search the stock trades US House members and their households report, with links to the source filings.";
+
 export const metadata: Metadata = {
-  title: "Capitol Trades",
-  description: "US House financial disclosure trades",
+  metadataBase: new URL("https://capitol.crnicholson.com"),
+  title,
+  description,
+  openGraph: { title, description, url: "/", siteName: title, type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({

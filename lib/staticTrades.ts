@@ -23,6 +23,7 @@ function loadTradesFile(): Promise<TradesFile> {
 }
 
 function matchesParams(trade: Trade, params: QueryParams): boolean {
+  if (params.docId && trade.filing?.docId !== params.docId) return false;
   if (params.person && !trade.person?.name?.toLowerCase().includes(params.person.toLowerCase())) return false;
   if (params.ticker && (trade.asset?.ticker ?? "").toLowerCase() !== params.ticker.toLowerCase()) return false;
   if (params.state && (trade.person?.state ?? "").toLowerCase() !== params.state.toLowerCase()) return false;
@@ -65,7 +66,8 @@ export async function queryStaticTrades(params: QueryParams): Promise<TradesResp
 
   if (params.recent) {
     const n = parseInt(params.recent, 10) || 25;
-    const recent = sortTrades(filtered, "date", "desc").slice(0, n);
+    // Newest first, keeping each filing's trades together.
+    const recent = [...filtered].sort((a, b) => b.transaction.filingDate.localeCompare(a.transaction.filingDate) || (b.filing?.docId ?? "").localeCompare(a.filing?.docId ?? "")).slice(0, n);
     return { total: filtered.length, offset: 0, limit: n, returned: recent.length, trades: recent };
   }
 
