@@ -23,4 +23,4 @@ export async function getTrades(key: "docId" | "bioguideId" | "ticker", value: s
     .sort((a, b) => b.transaction.tradeDate.localeCompare(a.transaction.tradeDate));
 }
 
-export const getFiling = async (docId: string) => /^\d+$/.test(docId) ? getTrades("docId", docId) : [];
+export const getFiling = async (docId: string) => /^[0-9a-f-]{6,40}$/i.test(docId) ? getTrades("docId", docId) : [];

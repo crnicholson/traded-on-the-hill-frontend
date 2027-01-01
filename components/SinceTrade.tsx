@@ -7,6 +7,7 @@ import type { Trade } from "@/lib/types";
 // The stock's price change since the trade date. It is not the member's profit:
 // reports give no share count, and they may have sold since.
 export default function SinceTrade({ trade }: { trade: Trade }) {
+  // Stocks only: an option's value doesn't move like the share price.
   const ticker = trade.asset.type === "ST" ? trade.asset.ticker : null;
   const date = trade.transaction.tradeDate;
   const [result, setResult] = useState<{ change: number; asOf: string } | null>(null);

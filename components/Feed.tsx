@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Coverage from "./Coverage";
 import FilingCard from "./FilingCard";
 import Highlights from "./Highlights";
 import { fetchTrades } from "@/lib/api";
@@ -38,9 +39,9 @@ export default function Feed({ params }: { params: QueryParams }) {
 
   return (
     <main className="w-full max-w-2xl mx-auto px-4 py-6 flex flex-col gap-4">
-      <div>
+      <div className="relative flex items-center justify-between gap-2">
         <h1 className="text-2xl font-semibold tracking-tight">Latest filings</h1>
-        <p className="mt-1 text-xs text-zinc-400">Stock and asset trades US House members and their households just reported.</p>
+        <Coverage />
       </div>
       {Object.keys(JSON.parse(query)).length === 0 && <Highlights />}
       {error && <p role="alert" className="text-sm text-red-400">Couldn&apos;t load filings: {error}</p>}

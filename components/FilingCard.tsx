@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import HoverLink from "./HoverLink";
 import TradeRow from "./TradeRow";
 import { Face } from "./Picture";
 import { daysToFile, personTag } from "@/lib/filings";
@@ -40,8 +41,8 @@ export default function FilingCard({ trades, full = false }: { trades: Trade[]; 
         <Face id={first.person.bioguideId} name={first.person.name} party={first.person.party} />
         <div className="min-w-0">
           <h2 className="text-base font-medium text-white">
-            {first.person.bioguideId ? <Link className="hover:underline" href={`/member/${first.person.bioguideId}`}>{first.person.name}</Link> : first.person.name}
-            <span className="ml-2 text-xs font-mono text-zinc-500">{personTag(first)}</span>
+            {first.person.bioguideId ? <HoverLink className="hover:underline" href={`/member/${first.person.bioguideId}`}>{first.person.name}</HoverLink> : first.person.name}
+            <span className="ml-2 text-xs font-mono text-zinc-500">{personTag(first)}{first.chamber === "senate" && " · Senate"}</span>
           </h2>
           <p className="text-xs text-zinc-500" suppressHydrationWarning>Filed {plainDate(first.transaction.filingDate)} · {ago(first.transaction.filingDate)}</p>
         </div>
@@ -62,7 +63,7 @@ export default function FilingCard({ trades, full = false }: { trades: Trade[]; 
         <span className="flex gap-4">
           {!full && <Link className={action} href={`/filing/${docId}`}>Open</Link>}
           <button className={action} onClick={share}>{copied ? "Link copied" : "Share"}</button>
-          <a className={action} href={pdfUrl} target="_blank" rel="noopener noreferrer">Source PDF</a>
+          <a className={action} href={pdfUrl} target="_blank" rel="noopener noreferrer">{first.chamber === "senate" ? "Source report" : "Source PDF"}</a>
         </span>
       </footer>
     </article>

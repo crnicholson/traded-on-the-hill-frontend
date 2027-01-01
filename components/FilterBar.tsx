@@ -17,7 +17,7 @@ const selectCls =
 
 export default function FilterBar({ params, onChange, showPageSize = true }: FilterBarProps) {
   const [open, setOpen] = useState(false);
-  const active = (["person", "ticker", "state", "party", "category", "from", "to"] as const).filter((key) => params[key]).length;
+  const active = (["person", "ticker", "chamber", "state", "party", "category", "from", "to"] as const).filter((key) => params[key]).length;
 
   function set(key: keyof QueryParams, value: string) {
     onChange({ ...params, [key]: value, offset: "0" });
@@ -72,6 +72,15 @@ export default function FilterBar({ params, onChange, showPageSize = true }: Fil
           value={params.state ?? ""}
           onChange={(e) => set("state", e.target.value.toUpperCase())}
         />
+      </div>
+
+      <div className="flex flex-col gap-1 min-w-0 sm:min-w-[110px]">
+        <label htmlFor="filter-chamber" className="text-zinc-400 text-xs">Chamber</label>
+        <select id="filter-chamber" className={selectCls} value={params.chamber ?? ""} onChange={(e) => set("chamber", e.target.value)}>
+          <option value="">Both</option>
+          <option value="house">House</option>
+          <option value="senate">Senate</option>
+        </select>
       </div>
 
       <div className="flex flex-col gap-1 min-w-0 sm:min-w-[120px]">

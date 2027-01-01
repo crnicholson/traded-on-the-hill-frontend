@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css";
 import "./themes.css";
+import Shell from "@/components/Shell";
 import { THEME_SCRIPT } from "@/lib/themes";
 
 const geistSans = Geist({
@@ -15,8 +16,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const title = "Capitol Trades";
-const description = "Search the stock trades US House members and their households report, with links to the source filings.";
+const title = "Traded on the Hill";
+const description = "Search the stock trades members of Congress and their households report, with links to the source filings.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://capitol.crnicholson.com"),
@@ -43,7 +44,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col">
         <p className="gov-banner">⚠ AN UNOFFICIAL WEBSITE. NOT AFFILIATED WITH ANY GOVERNMENT. ⚠ <span>Best viewed in Netscape Navigator 4.0 at 800×600. 🚧 This page is under construction since 1998. 🚧</span></p>
-        {children}
+        <Shell>{children}</Shell>
         <Analytics />
       </body>
     </html>

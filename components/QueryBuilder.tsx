@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import Footer from "./Footer";
 import { buildQueryUrl, buildDownloadUrl } from "@/lib/api";
 import type { QueryParams } from "@/lib/types";
 
@@ -150,6 +151,8 @@ export default function QueryBuilder() {
             Reset
           </button>
         </div>
+        {/* mt-auto keeps it at the foot of the sidebar when there's room to spare. */}
+        <div className="mt-auto -mx-5"><Footer /></div>
       </div>
 
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">

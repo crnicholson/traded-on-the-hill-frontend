@@ -1,5 +1,5 @@
+import HoverLink from "@/components/HoverLink";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Face, Logo } from "@/components/Picture";
 import Profile, { panel } from "@/components/Profile";
@@ -45,10 +45,10 @@ export default async function MemberPage({ params }: Props) {
           <h2 className="mb-3 text-sm font-medium">Favorite stocks</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {stocks.map((stock) => (
-              <Link key={stock.key} href={`/stock/${stock.key}`} className="flex items-center gap-3 rounded-lg border border-zinc-800 p-2.5 hover:border-zinc-600">
+              <HoverLink key={stock.key} href={`/stock/${stock.key}`} className="flex items-center gap-3 rounded-lg border border-zinc-800 p-2.5 hover:border-zinc-600">
                 <Logo ticker={stock.key} />
                 <span><strong className="block">{stock.key}</strong><span className="text-xs text-zinc-500">{stock.total} {stock.total === 1 ? "trade" : "trades"}</span></span>
-              </Link>
+              </HoverLink>
             ))}
           </div>
         </section>

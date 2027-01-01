@@ -1,3 +1,4 @@
+import type { Card, SearchIndex } from "./insights";
 import type { TradesResponse, StatusResponse, QueryParams } from "./types";
 import { IS_STATIC_MODE } from "./config";
 import { queryStaticTrades, getStaticStatus } from "./staticTrades";
@@ -52,6 +53,51 @@ export async function fetchReturn(ticker: string, date: string): Promise<{ chang
     return typeof data?.change === "number" ? data : null;
   } catch {
     return null;
+  }
+}
+
+// Everyone and every ticker, for the header search. Fetched once per visit.
+let searchIndex: Promise<SearchIndex> | null = null;
+
+export function fetchSearchIndex(): Promise<SearchIndex> {
+  searchIndex ??= fetch(`${FETCH_BASE}/api/search-index`).then((res) => {
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  });
+  searchIndex.catch(() => { searchIndex = null; });
+  return searchIndex;
+}
+
+const cards = new Map<string, Promise<Card | null>>();
+
+// Summary for a /member/:id or /stock/:ticker link. Null if there is none.
+export function fetchCard(href: string): Promise<Card | null> {
+  const [, kind, id] = href.split("/");
+  if (IS_STATIC_MODE || (kind !== "member" && kind !== "stock")) return Promise.resolve(null);
+  let card = cards.get(href);
+  if (!card) {
+    card = fetch(`${FETCH_BASE}/api/card?${new URLSearchParams({ [kind === "member" ? "member" : "ticker"]: id })}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => { cards.delete(href); return null; });
+    cards.set(href, card);
+  }
+  return card;
+}
+
+// How many unreadable paper filings each year has, oldest year first.
+export async function fetchPaperCounts(): Promise<[string, number][]> {
+  if (IS_STATIC_MODE) return [];
+  try {
+    const res = await fetch(`${FETCH_BASE}/api/paper`);
+    if (!res.ok) return [];
+    const counts: Record<string, number> = {};
+    for (const filing of (await res.json()) as { filingDate: string | null }[]) {
+      const year = filing.filingDate?.slice(0, 4);
+      if (year) counts[year] = (counts[year] ?? 0) + 1;
+    }
+    return Object.entries(counts).sort(([a], [b]) => a.localeCompare(b));
+  } catch {
+    return [];
   }
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
+import HoverLink from "./HoverLink";
 import { Face, Logo } from "./Picture";
 import { fetchTrades } from "@/lib/api";
 import { daysToFile, tradeVerb } from "@/lib/filings";
@@ -10,14 +10,14 @@ import { weekHighlights } from "@/lib/highlights";
 
 function Tile({ href, label, picture, title, detail }: { href: string; label: string; picture: ReactNode; title: string; detail: string }) {
   return (
-    <Link href={href} className="min-w-0 flex sm:flex-col items-center sm:items-start gap-3 rounded-lg border border-zinc-800 bg-(--surface) p-3 hover:border-zinc-600">
+    <HoverLink href={href} className="min-w-0 flex sm:flex-col items-center sm:items-start gap-3 rounded-lg border border-zinc-800 bg-(--surface) p-3 hover:border-zinc-600">
       {picture}
       <span className="min-w-0 w-full">
         <span className="block text-[11px] uppercase tracking-wide text-zinc-500">{label}</span>
         <span className="block text-lg font-bold text-white truncate">{title}</span>
         <span className="block text-xs text-zinc-400 truncate">{detail}</span>
       </span>
-    </Link>
+    </HoverLink>
   );
 }
 

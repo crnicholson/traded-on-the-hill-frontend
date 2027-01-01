@@ -1,1 +1,1 @@
-US House members' reported stock trades, shown as a monthly buy and sell chart.
+Traded on the Hill: members of Congress's reported stock trades, shown as a monthly buy and sell chart.

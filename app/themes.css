@@ -48,7 +48,7 @@
 [data-theme="yahoo"] body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
 [data-theme="yahoo"] .site-header { border-top: 4px solid #6001d2; }
 [data-theme="yahoo"] .site-header span.font-semibold { color: #6001d2; font-size: 1.15rem; font-weight: 800; font-style: italic; }
-[data-theme="yahoo"] nav button[aria-current="page"] { background: transparent; color: #6001d2; font-weight: 700; border-radius: 0; box-shadow: inset 0 -3px #6001d2; }
+[data-theme="yahoo"] nav [aria-current="page"] { background: transparent; color: #6001d2; font-weight: 700; border-radius: 0; box-shadow: inset 0 -3px #6001d2; }
 [data-theme="yahoo"] main a[href^="/stock/"],
 [data-theme="yahoo"] main a[href^="/member/"] { color: #0f69ff; }
 
@@ -82,13 +82,16 @@
 [data-theme="gov"] .site-header span.font-semibold { color: #ffff00; font-size: 1.2rem; text-transform: uppercase; }
 [data-theme="gov"] button:not([aria-label^="Explore"], [aria-label$="View trades."]),
 [data-theme="gov"] select { background: #c0c0c0; color: #000; border: 2px outset #fff; }
-[data-theme="gov"] nav button[aria-current="page"] { border-style: inset; background: #fff; color: #000; }
+[data-theme="gov"] nav a { background: #c0c0c0; color: #000; border: 2px outset #fff; text-decoration: none; }
+[data-theme="gov"] nav a:visited { color: #000; }
+[data-theme="gov"] nav [aria-current="page"] { border-style: inset; background: #fff; color: #000; }
 [data-theme="gov"] input { background: #fff; border: 2px inset #ccc; color: #000; }
 [data-theme="gov"] a { color: #0000ee; text-decoration: underline; }
 [data-theme="gov"] a:visited { color: #551a8b; }
 [data-theme="gov"] article,
 [data-theme="gov"] section[class*="rounded"],
 [data-theme="gov"] section[aria-label="Highlights"] a { border: 3px ridge #b0b0b0; }
+[data-theme="gov"] .site-footer { color: #000; }
 [data-theme="gov"] h1 { color: #800000; text-transform: uppercase; text-decoration: underline; }
 [data-theme="gov"] main h1::after { content: " (FORM 27-B/6)"; font-size: 0.5em; }
 [data-theme="gov"] main::after { content: "You are visitor number 000047. Your session will expire in -3 minutes. To report a broken link, please fax it."; display: block; text-align: center; font-size: 12px; padding: 12px; border-top: 2px groove #fff; }

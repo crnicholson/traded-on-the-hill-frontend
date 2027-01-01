@@ -25,6 +25,7 @@ function loadTradesFile(): Promise<TradesFile> {
 
 function matchesParams(trade: Trade, params: QueryParams): boolean {
   if (params.bioguideId && trade.person?.bioguideId !== params.bioguideId) return false;
+  if (params.chamber && (trade.chamber ?? "house") !== params.chamber) return false;
   if (params.docId && trade.filing?.docId !== params.docId) return false;
   if (params.person && !trade.person?.name?.toLowerCase().includes(params.person.toLowerCase())) return false;
   if (params.ticker && (trade.asset?.ticker ?? "").toLowerCase() !== params.ticker.toLowerCase()) return false;

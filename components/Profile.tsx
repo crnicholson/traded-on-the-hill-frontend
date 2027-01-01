@@ -1,5 +1,4 @@
-import ThemeSelect from "./ThemeSelect";
-import Link from "next/link";
+import Coverage from "./Coverage";
 import type { ReactNode } from "react";
 import TradeRow from "./TradeRow";
 import type { summarizeTrades } from "@/lib/analytics";
@@ -35,16 +34,12 @@ export default function Profile({ picture, title, subtitle, stats, children, mon
   months: ReturnType<typeof summarizeTrades>["timeline"]; trades: Trade[]; who?: boolean;
 }) {
   return (
-    <main className="w-full max-w-2xl mx-auto px-4 py-6 flex flex-col gap-4">
-      <div className="flex items-center justify-between gap-3">
-        <Link href="/" className="text-xs text-zinc-400 hover:text-white">← Latest filings</Link>
-        <ThemeSelect />
-      </div>
+    <main className="flex-1 w-full max-w-2xl mx-auto px-4 py-6 flex flex-col gap-4">
       <header className="flex items-center gap-4">
         {picture}
-        <div className="min-w-0">
+        <div className="relative min-w-0 flex-1">
           <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-          <p className="text-sm text-zinc-400">{subtitle}</p>
+          <p className="text-sm text-zinc-400">{subtitle} <Coverage /></p>
         </div>
       </header>
       <dl className="grid grid-cols-3 gap-2">
@@ -57,7 +52,7 @@ export default function Profile({ picture, title, subtitle, stats, children, mon
         <ul className="divide-y divide-zinc-800/70">{trades.slice(0, RECENT).map((trade) => <TradeRow key={trade.id} trade={trade} who={who} />)}</ul>
         {trades.length > RECENT && <p className="pt-2 text-xs text-zinc-500">Showing the newest {RECENT} of {trades.length.toLocaleString("en-US")}.</p>}
       </section>
-      <p className="text-xs text-zinc-500">U.S. House periodic transaction reports, including spouse and dependent holdings. “% since” is the stock’s price change since the trade date, not anyone’s profit.</p>
+      <p className="text-xs text-zinc-500">U.S. House and Senate periodic transaction reports, including spouse and dependent holdings. “% since” is the stock’s price change since the trade date, not anyone’s profit.</p>
     </main>
   );
 }

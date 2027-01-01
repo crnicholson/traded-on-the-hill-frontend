@@ -108,7 +108,7 @@ export default function StateMap({ groups, trades, today, onExplore }: Props) {
           <button className={styles.primaryButton} disabled={!active?.total} onClick={() => onExplore({ state: activeCode })}>View {activeCode} trades <span aria-hidden="true">↗</span></button>
         </aside>
       </div>
-      <div className={styles.panelFooter}><span>Per-member averages use only members in the filtered records. Balance measures counts, not dollars.</span><a href="https://github.com/topojson/us-atlas" target="_blank" rel="noreferrer">Map: U.S. Census / us-atlas</a></div>
+      <div className={styles.panelFooter}><a href="https://github.com/topojson/us-atlas" target="_blank" rel="noreferrer">Map: U.S. Census / us-atlas</a></div>
     </section>
     <div className={styles.twoColumns}>
       <StateRanking title={`${activeName}: reporting members`} description="Who accounts for the state's reported activity" groups={detail.members} kind="person" code={activeCode} onExplore={onExplore} />

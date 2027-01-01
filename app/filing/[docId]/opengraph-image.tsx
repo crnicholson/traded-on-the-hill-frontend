@@ -5,7 +5,7 @@ import { getFiling } from "@/lib/getTrades";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "A US House member's trade filing";
+export const alt = "A member of Congress's trade filing";
 
 export const revalidate = 3600;
 export function generateStaticParams() {

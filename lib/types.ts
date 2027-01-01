@@ -17,6 +17,7 @@ export interface Transaction {
   amountMax: number | null;
   capitalGains: boolean | null;
   price: number | null;
+  note?: string | null; // free text from the filing, such as option terms
 }
 
 export interface Filing {
@@ -50,6 +51,7 @@ export interface Person {
 
 export interface Trade {
   id: string;
+  chamber?: "senate"; // absent for House filings
   owner: string;
   asset: Asset;
   transaction: Transaction;
@@ -98,5 +100,6 @@ export interface QueryParams {
   compact?: string;
   gz?: string;
   docId?: string;
+  chamber?: string;
   bioguideId?: string;
 }
