@@ -38,7 +38,7 @@ export default async function Image({ params }: { params: Promise<{ docId: strin
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#a1a1aa" }}>
           <span>{trades.length > SHOWN ? `+ ${trades.length - SHOWN} more trades` : ""}</span>
-          <span>capitol.crnicholson.com</span>
+          <span>tradedonthehill.crnicholson.com</span>
         </div>
       </div>
     ),
