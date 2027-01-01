@@ -1,5 +1,6 @@
 import type { Trade, TradesResponse, StatusResponse, QueryParams } from "./types";
 import { currentTradeDate, isFutureTrade } from "./analytics";
+import { completeAmount } from "./amounts";
 
 interface TradesFile {
   metadata: {
@@ -16,13 +17,14 @@ function loadTradesFile(): Promise<TradesFile> {
   if (!dataPromise) {
     dataPromise = fetch("/trades.json").then((res) => {
       if (!res.ok) throw new Error(`Failed to load cached trades: HTTP ${res.status}`);
-      return res.json();
+      return res.json().then((file: TradesFile) => ({ ...file, trades: file.trades.map(completeAmount) }));
     });
   }
   return dataPromise;
 }
 
 function matchesParams(trade: Trade, params: QueryParams): boolean {
+  if (params.bioguideId && trade.person?.bioguideId !== params.bioguideId) return false;
   if (params.docId && trade.filing?.docId !== params.docId) return false;
   if (params.person && !trade.person?.name?.toLowerCase().includes(params.person.toLowerCase())) return false;
   if (params.ticker && (trade.asset?.ticker ?? "").toLowerCase() !== params.ticker.toLowerCase()) return false;

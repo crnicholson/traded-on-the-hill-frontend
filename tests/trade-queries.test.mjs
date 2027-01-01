@@ -23,7 +23,7 @@ test("static queries, API requests, downloads, pagination and status consistentl
     if (new URL(url).pathname === "/api/status") return Response.json({ totalTrades: 3, cacheStatus: "complete" });
     return Response.json({ total: 2, offset: 0, limit: 1, returned: 1, trades: [records[1]] });
   });
-  const staticUrl = compile("staticTrades", { "./analytics": analyticsUrl });
+  const staticUrl = compile("staticTrades", { "./analytics": analyticsUrl, "./amounts": compile("amounts") });
   const snapshot = await import(staticUrl);
   const first = await snapshot.queryStaticTrades({ limit: "1" });
   assert.equal(first.total, 2);

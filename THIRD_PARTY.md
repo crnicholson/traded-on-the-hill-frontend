@@ -25,3 +25,8 @@ INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
 OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
+
+## Images
+
+Member photos are loaded from [unitedstates/images](https://github.com/unitedstates/images) (public domain).
+Company logos are loaded from `assets.parqet.com` and belong to their owners.

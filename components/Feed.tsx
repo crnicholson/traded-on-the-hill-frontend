@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import FilingCard from "./FilingCard";
+import Highlights from "./Highlights";
 import { fetchTrades } from "@/lib/api";
 import { analyticsParams } from "@/lib/analytics";
 import { groupByFiling } from "@/lib/filings";
@@ -10,7 +11,7 @@ import type { QueryParams, TradesResponse } from "@/lib/types";
 const STEP = 500; // trades per request
 const PAGE = 20; // filings added per click
 
-export default function Feed({ params, onExplore }: { params: QueryParams; onExplore: (updates: Partial<QueryParams>) => void }) {
+export default function Feed({ params }: { params: QueryParams }) {
   const [count, setCount] = useState(STEP);
   const [shown, setShown] = useState(PAGE);
   const [data, setData] = useState<TradesResponse | null>(null);
@@ -41,10 +42,11 @@ export default function Feed({ params, onExplore }: { params: QueryParams; onExp
         <h1 className="text-2xl font-semibold tracking-tight">Latest filings</h1>
         <p className="mt-1 text-xs text-zinc-400">Stock and asset trades US House members and their households just reported.</p>
       </div>
+      {Object.keys(JSON.parse(query)).length === 0 && <Highlights />}
       {error && <p role="alert" className="text-sm text-red-400">Couldn&apos;t load filings: {error}</p>}
       {!data && !error && <p role="status" className="text-sm text-zinc-500">Loading filings…</p>}
       {data && !filings.length && !short && <p className="text-sm text-zinc-500">No filings match these filters.</p>}
-      {filings.slice(0, shown).map((trades) => <FilingCard key={trades[0].filing.docId} trades={trades} onSelectPerson={(person) => onExplore({ person })} />)}
+      {filings.slice(0, shown).map((trades) => <FilingCard key={trades[0].filing.docId} trades={trades} />)}
       {more && <button className="self-center border border-zinc-800 rounded px-4 py-2 text-xs text-zinc-300 cursor-pointer" disabled={short} onClick={() => setShown(shown + PAGE)}>{short ? "Loading older filings…" : "Load older filings"}</button>}
     </main>
   );

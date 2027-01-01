@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import FilingCard from "@/components/FilingCard";
-import { getFiling } from "@/lib/getFiling";
+import { getFiling } from "@/lib/getTrades";
 
 type Props = { params: Promise<{ docId: string }> };
 

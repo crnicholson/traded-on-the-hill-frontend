@@ -43,6 +43,18 @@ export function buildQueryUrl(params: QueryParams): string {
   return `${BASE}/api/trades${qs ? "?" + qs : ""}`;
 }
 
+// Null when there is no price data, including in static mode.
+export async function fetchReturn(ticker: string, date: string): Promise<{ change: number; asOf: string } | null> {
+  if (IS_STATIC_MODE) return null;
+  try {
+    const res = await fetch(`${FETCH_BASE}/api/returns?${new URLSearchParams({ ticker, date })}`);
+    const data = res.ok ? await res.json() : null;
+    return typeof data?.change === "number" ? data : null;
+  } catch {
+    return null;
+  }
+}
+
 export function buildDownloadUrl(params: QueryParams): string {
   const qs = buildQueryString(params);
   return `${BASE}/api/trades/download${qs ? "?" + qs : ""}`;

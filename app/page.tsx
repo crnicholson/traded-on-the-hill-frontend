@@ -40,7 +40,7 @@ export default function Home() {
 
       {tab !== "explorer" && <div className="shrink-0 max-h-[35dvh] overflow-y-auto"><FilterBar params={params} onChange={setParams} showPageSize={tab === "trades"} /></div>}
 
-      {tab === "latest" && <div className="flex-1 min-h-0 overflow-y-auto"><Feed key={JSON.stringify(params)} params={params} onExplore={exploreTrades} /></div>}
+      {tab === "latest" && <div className="flex-1 min-h-0 overflow-y-auto"><Feed key={JSON.stringify(params)} params={params} /></div>}
 
       {tab === "insights" && <div className="flex-1 min-h-0 overflow-y-auto"><Insights params={params} onExplore={exploreTrades} onReset={() => setParams(DEFAULT_PARAMS)} /></div>}
 

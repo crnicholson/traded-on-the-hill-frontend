@@ -98,4 +98,5 @@ export interface QueryParams {
   compact?: string;
   gz?: string;
   docId?: string;
+  bioguideId?: string;
 }
