@@ -1,59 +1,79 @@
-# Traded on the Hill
+# Traded on the Hill Frontend
 
-Very simple [frontend](https://capitol.crnicholson.com) component for [Capitol API](https://github.com/crnicholson/capitol-api) to view data. 
+See what members of the US House and Senate are buying and selling, from their own financial disclosures: **[tradedonthehill.crnicholson.com](https://tradedonthehill.crnicholson.com)**
 
-![image](demo.png)
+This is the website for [Traded on the Hill](https://github.com/crnicholson/traded-on-the-hill), which collects the data.
 
-## Explore the data
+![The Charts page, showing which stocks each party's members favor](demo.png)
 
-The Charts tab uses every record matching the filters, and sticks to questions
-the other pages don't answer:
+## What's in it
 
-- Which widely traded stocks each party's members favor, adjusted for how many
-  members of each party report trades.
-- How many days reports take to arrive, against the 45-day deadline. Amendments
-  are left out.
-- How trades and dollars split by trade size, using the bottom of each range.
-- Whose account trades were in: the member's, a spouse's, a child's or joint.
+- **Latest:** the newest filings, with the week's biggest trade, most-bought stock and slowest filing.
+- **Charts:** which stocks each party favors, how late reports arrive, trade sizes, and whose account trades were in.
+- **Trades:** every trade, with filters for person, ticker, state, chamber, party, category and date.
+- **Leaderboards:** the most active members, most traded stocks, biggest price moves since a trade, and latest filings.
+- **Committees:** trades in industries that a member's committee oversees. The matching is rough, and a match doesn't mean anyone did anything wrong.
+- **Scanned filings:** handwritten or scanned reports that can't be read automatically, with links to the originals.
+- **Member, stock and filing pages:** each has its own link preview for sharing.
+- **Themes:** Dark, White, Yahoo Finance-style and [Government website](https://tradedonthehill.crnicholson.com/?theme=gov).
 
-The views work with both the live API and the static snapshot. Reports with
-missing or invalid dates are left out of the filing chart. All queries,
-downloads, totals, and visualizations exclude future-dated trades using the current
-date in America/New_York. The source data remains unchanged.
-Charts never show profits or investment returns.
+## API Explorer
 
-Run the aggregation and query checks with `node --test tests/*.test.mjs`.
+Build an API query with a form, run it, and copy the URL or download the JSON.
 
-## API Builder
+![The API Explorer with a query and its response](api-builder.png)
 
-If you want to play around with the API and learn how to use it, you can use this to build API queries. 
+## Run locally
 
-![api](api-builder.png)
+Start the API first:
 
-## Usage
-
-### Use the Website
-
-[capitol.crnicholson.com](https://capitol.crnicholson.com).
-
-### Run Locally
-
-Run:
-
-```
-git clone https://github.com/crnicholson/capitol-api.git
-cd capitol-api
+```bash
+git clone https://github.com/crnicholson/traded-on-the-hill.git
+cd traded-on-the-hill
 npm install
 npm start
 ```
 
-Next, in a new terminal:
+Then, in a new terminal, start the website:
 
-```
-git clone https://github.com/crnicholson/capitol-api-frontend.git
-cd capitol-api-frontend
+```bash
+git clone https://github.com/crnicholson/traded-on-the-hill-frontend.git
+cd traded-on-the-hill-frontend
 npm install
-npm run dev
+npm run dev -- -p 3001
 ```
 
-Then, you should be able to access the website at `http://localhost:3001` with the server running on `http://localhost:3000`.
+Open `http://localhost:3001`. The API runs on `http://localhost:3000`.
+
+### Settings
+
+To change these, copy `.env.example` to `.env.local`.
+
+| Variable | Default | Description |
+|---|---|---|
+| `NEXT_PUBLIC_API_URL` | `http://localhost:3000` | Address of the API |
+| `NEXT_PUBLIC_DATA_MODE` | `api` | Set to `static` to read trades from `public/trades.json` instead of the API |
+
+To create the file for static mode, run this while the API is running:
+
+```bash
+curl "http://localhost:3000/api/trades/download" -o public/trades.json
+```
+
+Static mode hides the features that need the API: search, Leaderboards, Committees, the API Explorer and price changes.
+
+### Tests
+
+```bash
+node --test tests/*.test.mjs
+```
+
+## About the data
+
+- Members report a range, such as $1,001 to $15,000, not an exact amount. Dollar totals in Charts use the bottom of each range.
+- Members have up to 45 days to report a trade, so recent trades may be missing.
+- Trades dated in the future are treated as filing mistakes and hidden.
+- Price changes show how a stock moved after a trade, not what the member made or lost.
+- Filings are read automatically and can contain errors. Check the original report before relying on a trade.
+
+This is not financial advice. For image credits, see [THIRD_PARTY.md](THIRD_PARTY.md).
