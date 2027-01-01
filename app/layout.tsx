@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css";
+import "./themes.css";
+import { THEME_SCRIPT } from "@/lib/themes";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,9 +34,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      // The theme script sets data-theme before React loads.
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col">
+        <p className="gov-banner">⚠ AN UNOFFICIAL WEBSITE. NOT AFFILIATED WITH ANY GOVERNMENT. ⚠ <span>Best viewed in Netscape Navigator 4.0 at 800×600. 🚧 This page is under construction since 1998. 🚧</span></p>
         {children}
         <Analytics />
       </body>

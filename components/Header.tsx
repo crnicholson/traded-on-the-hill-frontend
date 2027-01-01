@@ -1,6 +1,7 @@
 "use client";
 
 import StatusBadge from "./StatusBadge";
+import ThemeSelect from "./ThemeSelect";
 import { IS_STATIC_MODE } from "@/lib/config";
 
 export type AppTab = "latest" | "insights" | "trades" | "explorer";
@@ -12,7 +13,7 @@ interface HeaderProps {
 
 export default function Header({ activeTab, onTabChange }: HeaderProps) {
   return (
-    <header className="border-b border-zinc-800 px-4 sm:px-6 min-h-12 py-2 flex flex-wrap gap-3 items-center justify-between shrink-0">
+    <header className="site-header border-b border-zinc-800 px-4 sm:px-6 min-h-12 py-2 flex flex-wrap gap-3 items-center justify-between shrink-0">
       <div className="flex items-center gap-3 sm:gap-5 flex-wrap">
         <div className="flex items-center gap-2">
           <span className="text-white font-semibold text-sm tracking-tight">Capitol Trades</span>
@@ -58,6 +59,7 @@ export default function Header({ activeTab, onTabChange }: HeaderProps) {
       </div>
       <div className="flex items-center gap-4">
         <StatusBadge />
+        <ThemeSelect />
       </div>
     </header>
   );

@@ -1,3 +1,4 @@
+import ThemeSelect from "./ThemeSelect";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import TradeRow from "./TradeRow";
@@ -6,7 +7,7 @@ import { plainDate } from "@/lib/format";
 import type { Trade } from "@/lib/types";
 
 const RECENT = 40;
-export const panel = "rounded-lg border border-zinc-800 bg-[#111] p-4 sm:p-5";
+export const panel = "rounded-lg border border-zinc-800 bg-(--surface) p-4 sm:p-5";
 
 function Timeline({ months }: { months: ReturnType<typeof summarizeTrades>["timeline"] }) {
   const shown = months.slice(-24);
@@ -35,7 +36,10 @@ export default function Profile({ picture, title, subtitle, stats, children, mon
 }) {
   return (
     <main className="w-full max-w-2xl mx-auto px-4 py-6 flex flex-col gap-4">
-      <Link href="/" className="text-xs text-zinc-400 hover:text-white">← Latest filings</Link>
+      <div className="flex items-center justify-between gap-3">
+        <Link href="/" className="text-xs text-zinc-400 hover:text-white">← Latest filings</Link>
+        <ThemeSelect />
+      </div>
       <header className="flex items-center gap-4">
         {picture}
         <div className="min-w-0">

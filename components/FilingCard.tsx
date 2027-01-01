@@ -35,7 +35,7 @@ export default function FilingCard({ trades, full = false }: { trades: Trade[]; 
   }
 
   return (
-    <article className="border border-zinc-800 bg-[#111] rounded-lg p-4 sm:p-5">
+    <article className="border border-zinc-800 bg-(--surface) rounded-lg p-4 sm:p-5">
       <header className="flex items-center gap-3">
         <Face id={first.person.bioguideId} name={first.person.name} party={first.person.party} />
         <div className="min-w-0">

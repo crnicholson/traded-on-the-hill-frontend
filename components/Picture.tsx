@@ -31,5 +31,5 @@ export function Face({ id, name, party, size = "w-11 h-11" }: { id: string | nul
 }
 
 export function Logo({ ticker, size = "w-8 h-8" }: { ticker: string | null; size?: string }) {
-  return <Picture key={ticker} src={`https://assets.parqet.com/logos/symbol/${ticker}`} fallback={ticker?.slice(0, 2) ?? "—"} className={`${size} rounded-lg text-[10px]`} imageClass="object-contain bg-white" />;
+  return <Picture key={ticker} src={`https://assets.parqet.com/logos/symbol/${ticker}`} fallback={ticker?.slice(0, 2) ?? "—"} className={`${size} rounded-lg text-[10px]`} imageClass="object-contain bg-[#fff]" />;
 }

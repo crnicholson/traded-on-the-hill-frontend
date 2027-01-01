@@ -10,7 +10,7 @@ import { weekHighlights } from "@/lib/highlights";
 
 function Tile({ href, label, picture, title, detail }: { href: string; label: string; picture: ReactNode; title: string; detail: string }) {
   return (
-    <Link href={href} className="min-w-0 flex sm:flex-col items-center sm:items-start gap-3 rounded-lg border border-zinc-800 bg-[#111] p-3 hover:border-zinc-600">
+    <Link href={href} className="min-w-0 flex sm:flex-col items-center sm:items-start gap-3 rounded-lg border border-zinc-800 bg-(--surface) p-3 hover:border-zinc-600">
       {picture}
       <span className="min-w-0 w-full">
         <span className="block text-[11px] uppercase tracking-wide text-zinc-500">{label}</span>

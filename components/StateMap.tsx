@@ -36,7 +36,7 @@ function StateRanking({ title, description, groups, kind, code, onExplore }: { t
       {groups.length ? groups.slice(0, 5).map((group, index) => <button key={group.key} className={styles.rankRow} aria-label={`Explore ${group.name} in ${code}, ${number(group.total)} transactions`} onClick={() => onExplore({ state: code, [kind]: kind === "person" ? group.name : group.key })}>
         <span className={styles.rankNumber}>{index + 1}</span>
         <span className={styles.rankIdentity}><strong>{group.name}</strong><small>{group.detail}</small></span>
-        <span className={styles.segments} aria-hidden="true"><span style={{ width: `${group.buy / groups[0].total * 100}%`, background: "#34d399" }} /><span style={{ width: `${group.sell / groups[0].total * 100}%`, background: "#f87171" }} /><span style={{ width: `${group.other / groups[0].total * 100}%`, background: "#a1a1aa" }} /></span>
+        <span className={styles.segments} aria-hidden="true"><span style={{ width: `${group.buy / groups[0].total * 100}%`, background: "var(--color-emerald-400)" }} /><span style={{ width: `${group.sell / groups[0].total * 100}%`, background: "var(--color-red-400)" }} /><span style={{ width: `${group.other / groups[0].total * 100}%`, background: "#a1a1aa" }} /></span>
         <span className={styles.rankValue}>{number(group.total)} <span aria-hidden="true">↗</span></span>
       </button>) : <p className={styles.stateEmpty}>No matching {kind === "person" ? "members" : "tickers"} in this state.</p>}
     </div>
@@ -69,9 +69,9 @@ export default function StateMap({ groups, trades, today, onExplore }: Props) {
 
   function stateColor(group: TradeGroup | undefined) {
     const value = stateMetricValue(group, metric);
-    if (value === null) return "#181818";
-    if (metric === "balance") return `color-mix(in srgb, #e5e5e5 ${(value + 1) / 2 * 100}%, #404040)`;
-    return `color-mix(in srgb, #d4d4d4 ${Math.sqrt(value / max) * 100}%, #404040)`;
+    if (value === null) return "var(--map-empty)";
+    if (metric === "balance") return `color-mix(in srgb, var(--map-high) ${(value + 1) / 2 * 100}%, var(--map-low))`;
+    return `color-mix(in srgb, var(--map-high) ${Math.sqrt(value / max) * 100}%, var(--map-low))`;
   }
 
   return <>

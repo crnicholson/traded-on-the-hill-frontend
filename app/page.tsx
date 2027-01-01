@@ -34,7 +34,7 @@ export default function Home() {
   const tab = IS_STATIC_MODE && activeTab === "explorer" ? "latest" : activeTab;
 
   return (
-    <div className="flex flex-col h-dvh overflow-hidden bg-[#0a0a0a] text-zinc-200">
+    <div className="flex flex-col h-dvh overflow-hidden bg-background text-zinc-200">
       <Header activeTab={tab} onTabChange={setActiveTab} />
       {IS_STATIC_MODE && <StaticModeBanner />}
 

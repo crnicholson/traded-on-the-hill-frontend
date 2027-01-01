@@ -1,0 +1,94 @@
+/* Themes re-point the color variables the components already use. In light
+   themes the zinc scale is flipped and "white" means the strongest text. */
+:root {
+  color-scheme: dark;
+  --surface: #111111;
+  --map-empty: #181818;
+  --map-low: #404040;
+  --map-high: #e5e5e5;
+}
+
+:root[data-theme="light"],
+:root[data-theme="yahoo"],
+:root[data-theme="gov"] {
+  color-scheme: light;
+  --background: #fafafa;
+  --foreground: #18181b;
+  --surface: #ffffff;
+  --map-empty: #f4f4f5;
+  --map-low: #d4d4d8;
+  --map-high: #27272a;
+  --color-white: #09090b;
+  --color-zinc-100: #18181b;
+  --color-zinc-200: #18181b;
+  --color-zinc-300: #27272a;
+  --color-zinc-400: #52525b;
+  --color-zinc-500: #63636b;
+  --color-zinc-600: #71717a;
+  --color-zinc-700: #b4b4bb;
+  --color-zinc-800: #e4e4e7;
+  --color-zinc-900: #f4f4f5;
+  --color-emerald-400: #047857;
+  --color-red-400: #b91c1c;
+  --color-blue-400: #1d4ed8;
+}
+
+/* ─── Yahoo Finance-style ─────────────────────────────────────────────── */
+:root[data-theme="yahoo"] {
+  --background: #ffffff;
+  --foreground: #232a31;
+  --map-high: #6001d2;
+  --map-low: #e3d3f7;
+  --color-white: #1d2228;
+  --color-zinc-800: #e0e4e9;
+  --color-zinc-900: #f5f8fa;
+  --color-emerald-400: #037b66;
+  --color-red-400: #d60a22;
+}
+[data-theme="yahoo"] body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+[data-theme="yahoo"] .site-header { border-top: 4px solid #6001d2; }
+[data-theme="yahoo"] .site-header span.font-semibold { color: #6001d2; font-size: 1.15rem; font-weight: 800; font-style: italic; }
+[data-theme="yahoo"] nav button[aria-current="page"] { background: transparent; color: #6001d2; font-weight: 700; border-radius: 0; box-shadow: inset 0 -3px #6001d2; }
+[data-theme="yahoo"] main a[href^="/stock/"],
+[data-theme="yahoo"] main a[href^="/member/"] { color: #0f69ff; }
+
+/* ─── Government website (parody) ─────────────────────────────────────── */
+.gov-banner { display: none; }
+:root[data-theme="gov"] {
+  --background: #d6d3c4;
+  --foreground: #000000;
+  --surface: #ffffee;
+  --map-high: #000080;
+  --map-low: #b8c4e0;
+  --color-white: #000000;
+  --color-zinc-200: #000000;
+  --color-zinc-300: #000000;
+  --color-zinc-400: #222222;
+  --color-zinc-500: #333333;
+  --color-zinc-600: #444444;
+  --color-zinc-800: #808080;
+  --color-zinc-900: #e4e2d8;
+  --color-emerald-400: #006400;
+  --color-red-400: #a00000;
+}
+[data-theme="gov"] .gov-banner { display: block; flex-shrink: 0; background: #ffef00; color: #c00000; border-bottom: 3px ridge #c00000; text-align: center; font: bold 13px "Times New Roman", serif; padding: 3px 8px; }
+[data-theme="gov"] .gov-banner span { display: block; color: #000; font-weight: normal; font-size: 11px; }
+/* The app fills the screen, so leave room for the banner. */
+[data-theme="gov"] .h-dvh { height: auto; flex: 1; min-height: 0; }
+[data-theme="gov"] body { height: 100dvh; overflow-y: auto; }
+[data-theme="gov"] body,
+[data-theme="gov"] body * { font-family: "Times New Roman", Times, serif !important; border-radius: 0 !important; }
+[data-theme="gov"] .site-header { background: #000080; border-bottom: 4px ridge #c0a000; --color-zinc-400: #ffffff; --color-zinc-500: #ffffff; --color-zinc-600: #ffff99; --color-zinc-700: #8888bb; }
+[data-theme="gov"] .site-header span.font-semibold { color: #ffff00; font-size: 1.2rem; text-transform: uppercase; }
+[data-theme="gov"] button:not([aria-label^="Explore"], [aria-label$="View trades."]),
+[data-theme="gov"] select { background: #c0c0c0; color: #000; border: 2px outset #fff; }
+[data-theme="gov"] nav button[aria-current="page"] { border-style: inset; background: #fff; color: #000; }
+[data-theme="gov"] input { background: #fff; border: 2px inset #ccc; color: #000; }
+[data-theme="gov"] a { color: #0000ee; text-decoration: underline; }
+[data-theme="gov"] a:visited { color: #551a8b; }
+[data-theme="gov"] article,
+[data-theme="gov"] section[class*="rounded"],
+[data-theme="gov"] section[aria-label="Highlights"] a { border: 3px ridge #b0b0b0; }
+[data-theme="gov"] h1 { color: #800000; text-transform: uppercase; text-decoration: underline; }
+[data-theme="gov"] main h1::after { content: " (FORM 27-B/6)"; font-size: 0.5em; }
+[data-theme="gov"] main::after { content: "You are visitor number 000047. Your session will expire in -3 minutes. To report a broken link, please fax it."; display: block; text-align: center; font-size: 12px; padding: 12px; border-top: 2px groove #fff; }

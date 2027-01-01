@@ -1,3 +1,4 @@
+import ThemeSelect from "@/components/ThemeSelect";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -25,7 +26,10 @@ export default async function FilingPage({ params }: Props) {
   if (!trades.length) notFound();
   return (
     <main className="w-full max-w-2xl mx-auto px-4 py-6 flex flex-col gap-4">
-      <Link href="/" className="text-xs text-zinc-400 hover:text-white">← All latest filings</Link>
+      <div className="flex items-center justify-between gap-3">
+        <Link href="/" className="text-xs text-zinc-400 hover:text-white">← All latest filings</Link>
+        <ThemeSelect />
+      </div>
       <FilingCard trades={trades} full />
       <p className="text-xs text-zinc-500">U.S. House periodic transaction report. May include spouse and dependent holdings. Amounts are disclosed as ranges.</p>
     </main>
