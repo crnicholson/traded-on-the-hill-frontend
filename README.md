@@ -6,21 +6,21 @@ Very simple [frontend](https://capitol.crnicholson.com) component for [Capitol A
 
 ## Explore the data
 
-The Insights tab summarizes all records matching the filters, independently of
-the trade table's page size:
+The Charts tab uses every record matching the filters, and sticks to questions
+the other pages don't answer:
 
-- Activity: monthly purchases, sales, other transactions, and transaction mix.
-- Map: transaction counts, transactions per reporting member, and buy/sell balance.
-  State details show active members, tickers, and median days from trade to filing.
-- Stocks: the most traded tickers and reported activity by party.
-- Members: reporting members ranked by their household's transaction count.
+- Which widely traded stocks each party's members favor, adjusted for how many
+  members of each party report trades.
+- How many days reports take to arrive, against the 45-day deadline. Amendments
+  are left out.
+- How trades and dollars split by trade size, using the bottom of each range.
+- Whose account trades were in: the member's, a spouse's, a child's or joint.
 
-Select a month, ticker, member, or state to inspect its trades and source filings.
-The views work with both the live API and the static snapshot. Missing or invalid
-trade dates are excluded from the timeline and counted in its note. All queries,
+The views work with both the live API and the static snapshot. Reports with
+missing or invalid dates are left out of the filing chart. All queries,
 downloads, totals, and visualizations exclude future-dated trades using the current
 date in America/New_York. The source data remains unchanged.
-Charts report transaction counts, not profits or investment returns.
+Charts never show profits or investment returns.
 
 Run the aggregation and query checks with `node --test tests/*.test.mjs`.
 

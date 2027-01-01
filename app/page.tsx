@@ -20,16 +20,11 @@ const DEFAULT_PARAMS: QueryParams = {
 };
 
 export default function Home() {
-  const { tab: activeTab, openTab } = useTab();
+  const { tab: activeTab } = useTab();
   const [params, setParams] = useState<QueryParams>(DEFAULT_PARAMS);
 
   function handleParamsChange(updates: Partial<QueryParams>) {
     setParams((prev) => ({ ...prev, ...updates }));
-  }
-
-  function exploreTrades(updates: Partial<QueryParams>) {
-    setParams((prev) => ({ ...prev, ...updates, offset: "0" }));
-    openTab("trades");
   }
 
   const tab = IS_STATIC_MODE && activeTab === "explorer" ? "latest" : activeTab;
@@ -42,7 +37,7 @@ export default function Home() {
 
       {tab === "latest" && <div className="flex-1 min-h-0 overflow-y-auto"><Feed key={JSON.stringify(params)} params={params} /><Footer /></div>}
 
-      {tab === "insights" && <div className="flex-1 min-h-0 overflow-y-auto"><Insights params={params} onExplore={exploreTrades} onReset={() => setParams(DEFAULT_PARAMS)} /><Footer /></div>}
+      {tab === "insights" && <div className="flex-1 min-h-0 overflow-y-auto"><Insights params={params} onReset={() => setParams(DEFAULT_PARAMS)} /><Footer /></div>}
 
       {tab === "trades" && <TradesTable params={params} onParamsChange={handleParamsChange} />}
 

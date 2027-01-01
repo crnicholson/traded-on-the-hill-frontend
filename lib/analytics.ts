@@ -32,15 +32,6 @@ export interface MonthGroup extends Breakdown {
   key: string;
 }
 
-export type StateMetric = "total" | "perMember" | "balance";
-
-export function stateMetricValue(group: TradeGroup | undefined, metric: StateMetric): number | null {
-  if (!group?.total) return null;
-  if (metric === "perMember") return group.members.size ? group.total / group.members.size : null;
-  if (metric === "balance") return group.buy + group.sell ? (group.buy - group.sell) / (group.buy + group.sell) : null;
-  return group.total;
-}
-
 export function summarizeFilingLag(trades: Trade[], today: string) {
   const days: number[] = [];
   for (const trade of trades) {
@@ -144,13 +135,4 @@ export function summarizeTrades(trades: Trade[], today: string) {
   }
   const ranked = (groups: Map<string, TradeGroup>) => [...groups.values()].sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
   return { totals, states: ranked(states), stocks: ranked(stocks), members: ranked(members), parties: [...parties].sort((a, b) => b[1] - a[1]), timeline, undated, missingState, missingTicker, memberCount: memberIds.size, tickerCount: tickers.size };
-}
-
-export function monthRange(key: string, params: QueryParams): QueryParams {
-  const date = new Date(`${key}-01T00:00:00Z`);
-  const from = `${key}-01`;
-  date.setUTCMonth(date.getUTCMonth() + 1);
-  date.setUTCDate(0);
-  const to = date.toISOString().slice(0, 10);
-  return { from: params.from && params.from > from ? params.from : from, to: params.to && params.to < to ? params.to : to };
 }

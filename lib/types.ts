@@ -18,6 +18,7 @@ export interface Transaction {
   capitalGains: boolean | null;
   price: number | null;
   note?: string | null; // free text from the filing, such as option terms
+  amended?: boolean; // part of an amendment to an earlier filing
 }
 
 export interface Filing {

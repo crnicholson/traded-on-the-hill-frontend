@@ -5,7 +5,7 @@ import ts from "typescript";
 
 const source = readFileSync(new URL("../lib/analytics.ts", import.meta.url), "utf8");
 const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
-const { analyticsParams, constrainTradeDates, currentTradeDate, dateIsValid, isFutureTrade, monthRange, stateMetricValue, summarizeFilingLag, summarizeTrades } = await import(`data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`);
+const { analyticsParams, constrainTradeDates, currentTradeDate, isFutureTrade, summarizeFilingLag, summarizeTrades } = await import(`data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`);
 
 function trade(id, date, category, state = "CA", ticker = "AAPL", member = "Jane Smith") {
   return { id, transaction: { tradeDate: date, category }, person: { name: member, state, party: "Democrat", bioguideId: member }, asset: { ticker, name: ticker } };
@@ -69,14 +69,6 @@ test("rankings preserve missing data counts and distinct members and tickers", (
   assert.equal(result.states[0].buy + result.states[0].sell + result.states[0].other, 3);
 });
 
-test("month drilldown respects leap years and intersects existing date filters", () => {
-  assert.deepEqual(monthRange("2024-02", {}), { from: "2024-02-01", to: "2024-02-29" });
-  assert.deepEqual(monthRange("2026-12", {}), { from: "2026-12-01", to: "2026-12-31" });
-  assert.deepEqual(monthRange("2026-03", { from: "2026-03-05", to: "2026-03-21" }), { from: "2026-03-05", to: "2026-03-21" });
-  assert.equal(dateIsValid("2025-02-29", "2026-10-24"), false);
-  assert.equal(dateIsValid("2024-02-29", "2026-10-24"), true);
-});
-
 test("empty datasets produce safe empty aggregates", () => {
   const result = summarizeTrades([], "2026-10-24");
   assert.equal(result.totals.total, 0);
@@ -84,22 +76,6 @@ test("empty datasets produce safe empty aggregates", () => {
   assert.deepEqual(result.states, []);
   assert.deepEqual(result.stocks, []);
   assert.deepEqual(result.members, []);
-});
-
-test("state comparisons normalize by reporting members and exclude other transactions from buy/sell balance", () => {
-  const result = summarizeTrades([
-    trade("1", "2026-01-15", "buy", "CA", "AAPL", "Jane Smith"),
-    trade("2", "2026-01-15", "buy", "CA", "MSFT", "Jane Smith"),
-    trade("3", "2026-01-15", "sell", "CA", "AAPL", "John Smith"),
-    trade("4", "2026-01-15", "exchange", "CA", "AAPL", "John Smith"),
-  ], "2026-10-24");
-  const ca = result.states[0];
-  assert.equal(stateMetricValue(ca, "total"), 4);
-  assert.equal(stateMetricValue(ca, "perMember"), 2);
-  assert.equal(stateMetricValue(ca, "balance"), 1 / 3);
-  assert.equal(stateMetricValue({ ...ca, buy: 0, sell: 0 }, "balance"), null);
-  assert.equal(stateMetricValue(undefined, "total"), null);
-  assert.equal(stateMetricValue({ ...ca, members: new Set() }, "perMember"), null);
 });
 
 test("filing lag uses calendar days and excludes missing, future, and reversed dates", () => {
