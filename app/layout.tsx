@@ -20,7 +20,7 @@ const title = "Traded on the Hill";
 const description = "Search the stock trades members of Congress and their households report, with links to the source filings.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://capitol.crnicholson.com"),
+  metadataBase: new URL("https://tradedonthehill.crnicholson.com"),
   title,
   description,
   openGraph: { title, description, url: "/", siteName: title, type: "website" },

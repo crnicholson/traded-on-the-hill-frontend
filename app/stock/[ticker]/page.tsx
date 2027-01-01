@@ -18,7 +18,9 @@ const load = async (ticker: string) => isTicker(ticker) ? getTrades("ticker", ti
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { ticker } = await params;
-  return { title: `Who in Congress traded ${ticker}?`, description: `Members' reported buys and sells of ${ticker}.` };
+  const title = `Who in Congress traded ${ticker}?`;
+  const description = `Members' reported buys and sells of ${ticker}.`;
+  return { title, description, openGraph: { title, description, url: `/stock/${ticker}`, siteName: "Traded on the Hill", type: "website" }, twitter: { card: "summary_large_image", title, description } };
 }
 
 export default async function StockPage({ params }: Props) {

@@ -19,8 +19,10 @@ const load = async (id: string) => /^[A-Z]\d{6}$/.test(id) ? getTrades("bioguide
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const trades = await load((await params).id);
   if (!trades.length) return {};
-  const name = trades[0].person.name;
-  return { title: `${name}'s reported trades`, description: `Favorite stocks, trade timeline and filing delay for ${name}.` };
+  const { name, bioguideId } = trades[0].person;
+  const title = `${name}'s reported trades`;
+  const description = `Favorite stocks, trade timeline and filing delay for ${name}.`;
+  return { title, description, openGraph: { title, description, url: `/member/${bioguideId}`, siteName: "Traded on the Hill", type: "website" }, twitter: { card: "summary_large_image", title, description } };
 }
 
 export default async function MemberPage({ params }: Props) {
