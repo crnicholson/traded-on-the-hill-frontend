@@ -77,3 +77,7 @@ node --test tests/*.test.mjs
 - Filings are read automatically and can contain errors. Check the original report before relying on a trade.
 
 This is not financial advice. For image credits, see [THIRD_PARTY.md](THIRD_PARTY.md).
+
+## License
+
+The code is [MIT licensed](LICENSE). The license does not cover the disclosure data, company logos or other third-party material. Federal law restricts some uses of these disclosure reports, including most commercial ones: see [5 U.S.C. § 13107(c)](https://www.law.cornell.edu/uscode/text/5/13107).
